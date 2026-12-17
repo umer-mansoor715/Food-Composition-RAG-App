@@ -736,7 +736,7 @@ def build():
 
         docs = build_docs()
         embedder = TextEmbedding(model_name=EMBED_MODEL)
-        vecs = np.array(list(embedder.embed([d["text"] for d in docs])), dtype="float32")
+        vecs = np.array(list(embedder.embed([d["text"] for d in docs], batch_size=8)), dtype="float32")
         faiss.normalize_L2(vecs)
         index = faiss.IndexFlatIP(vecs.shape[1])
         index.add(vecs)
